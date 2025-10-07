@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8" />
+    <title>簡易留言板</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+<body>
+    <h1>簡易留言板</h1>
+
+    <form action="/add" method="POST">
+        <input type="text" name="user_id" class="input-box" placeholder="輸入您的ID" required>
+        <textarea name="content" rows="4" cols="50" placeholder="輸入留言內容..."></textarea><br />
+        <button type="submit">送出內容</button>
+    </form>
+
+    <hr />
+
+    <ul>
+        {% for msg in messages %}
+        <li>
+            <strong>{{ msg.user_id }}</strong> 說：
+            <div class="msg-body">
+                <p>{{msg.content}}</p>
+                <form action="/delete/{{msg.id}}" method="POST" style="display:inline;">
+                    <button type="submit" onclick="return confirm('確定要刪除這則留言嗎?')">刪除</button>
+                </form>
+            </div>
+        </li>
+        {% else %}
+        <li>目前沒有留言</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
